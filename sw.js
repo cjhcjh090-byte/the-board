@@ -1,0 +1,8 @@
+const V="9.27",SHELL=["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png", "assets/font.26b6cb17.otf", "assets/g_D1.d509595b.webp", "assets/sfx_bikebell.0029bee7.mp3", "assets/sfx_chirp.fa5aa56a.mp3", "assets/sfx_clock.a009c901.mp3", "assets/sfx_coin.12c3efb8.mp3", "assets/sfx_cup.144c0cb0.mp3", "assets/sfx_curtain.17ef4b97.mp3", "assets/sfx_door.1bb32279.mp3", "assets/sfx_drip.61376d49.mp3", "assets/sfx_knock.44913402.mp3", "assets/sfx_log.d1cc70e3.mp3", "assets/sfx_paper.a9611021.mp3", "assets/sfx_pen.4ec482d6.mp3", "assets/sfx_pluck.130e5981.mp3", "assets/sfx_bowl.fb42c2d2.mp3", "assets/sfx_walk.9045897f.mp3", "assets/sfx_water.2ffd9d6b.mp3", "assets/sfx_wind.49cbdb24.mp3", "assets/sfx_wood.161f640f.mp3", "assets/hand74.fb994d55.woff", "assets/book74.69310b72.woff", "assets/voice96_0.f35fd94e.mp3"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open('tb-'+V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=='tb-'+V&&k!=='tb-assets').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.headers.has('range'))return
+ const u=new URL(r.url);if(u.origin!==location.origin)return
+ if(u.pathname.includes('/assets/')){if(/\.(m4a|mp4)$/.test(u.pathname))return
+  e.respondWith(caches.open('tb-assets').then(c=>c.match(r).then(m=>m||fetch(r).then(res=>{if(res.ok&&res.status===200)c.put(r,res.clone());return res}))));return}
+ e.respondWith(fetch(r).then(res=>{if(res.ok)caches.open('tb-'+V).then(c=>c.put(r,res.clone()));return res}).catch(()=>caches.match(r).then(m=>m||caches.match('index.html'))))});
