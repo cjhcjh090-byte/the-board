@@ -1,0 +1,70 @@
+[
+ {
+  "vp": "320x568",
+  "screen_after_sit": "talk",
+  "choices": 3,
+  "choice_min_h": 52.3,
+  "choices_inside": true,
+  "answered": 1,
+  "small_targets": [
+   [
+    "서재 메뉴",
+    43,
+    44
+   ],
+   [
+    "소리 끄기",
+    43,
+    44
+   ]
+  ],
+  "wipe_item_h": 51,
+  "wipe_buttons": [
+   "✕",
+   "먼저 백업 받기 ⟶",
+   "백업 없이 모두 지우기",
+   "그만두기"
+  ],
+  "dialog_closed": true,
+  "notes_intact": 1,
+  "errs": []
+ },
+ {
+  "vp": "390x844",
+  "screen_after_sit": "talk",
+  "choices": 3,
+  "choice_min_h": 52.3,
+  "choices_inside": true,
+  "answered": 1,
+  "small_targets": [],
+  "wipe_item_h": 51,
+  "wipe_buttons": [
+   "✕",
+   "먼저 백업 받기 ⟶",
+   "백업 없이 모두 지우기",
+   "그만두기"
+  ],
+  "dialog_closed": true,
+  "notes_intact": 1,
+  "errs": []
+ },
+ {
+  "vp": "430x932",
+  "screen_after_sit": "talk",
+  "choices": 3,
+  "choice_min_h": 52.3,
+  "choices_inside": true,
+  "answered": 1,
+  "small_targets": [],
+  "wipe_item_h": 51,
+  "wipe_buttons": [
+   "✕",
+   "먼저 백업 받기 ⟶",
+   "백업 없이 모두 지우기",
+   "그만두기"
+  ],
+  "dialog_closed": true,
+  "notes_intact": 1,
+  "errs": []
+ }
+]
