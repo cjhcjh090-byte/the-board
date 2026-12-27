@@ -533,7 +533,7 @@ const head='<header><button onclick="hall()">‹　서재</button><span>THE BOAR
 function directory(){
  let s=scores(answers()),n=areas.findIndex((_,i)=>!store[i]?.done),last=store.last
  panel('<header><button onclick="hall()">‹　서재</button><span>THE BOARD</span><button onclick="mirror()">삶의 거울</button></header><h1>일곱 현인의 서재</h1><p>기억하고 싶은 대화가 머무는 곳</p><button class=go onclick="Council15.open()">✧　일곱 현인의 원탁　→</button><button class=go onclick="Council15.spring(null, directory)">지혜의 샘　∿</button><section>'+people.map((p,i)=>'<button class=row onclick="detail('+i+')"><img alt="" src="'+media[portraits[i]]+'"><span>'+p+'<small>'+areas[i]+'　·　'+(store[i]?(store[i].done?'대화 마침':'이어 읽기')+'　'+amount(i)+'/5':'첫 만남')+'</small></span><i>'+(s.v[i]==null?'':Math.round(s.v[i])+'점　')+'›</i></button>').join('')+'</section>'+
- (last!=null&&!store[last].done?'<button class=go onclick="launch('+last+')">'+people[last]+'와 이어서 대화하기　→</button>':n>=0?'<button class=go onclick="launch('+n+')">'+people[n]+' 만나기　→</button>':'')+
+ (last!=null&&!store[last].done?'<button class=go onclick="launch('+last+')">'+people[last]+(last===5?'과':'와')+' 이어서 대화하기　→</button>':n>=0?'<button class=go onclick="launch('+n+')">'+people[n]+' 만나기　→</button>':'')+
  '<button class=go onclick="mirror()">삶의 거울　·　'+s.count+' / 35</button><button class=go onclick="shelf14()">기억의 서고</button><button class="go quiet17" onclick="Chair17.enter(directory)">내일의 자리　·　문간에서 편지 접기</button>'+(Water19.all()?'<button class="go quiet17" onclick="Water19.enter()">물에 비친 서재　·　다시, 고요 속으로</button>':'')+'<button class="go quiet17" onclick="about124()">이 서재에 대하여</button><details><summary>이 기기의 기록 관리</summary><p>답과 대화는 이 브라우저에만 저장돼요. 파일을 옮기거나 브라우저 기록을 지우기 전에 백업하세요.</p><footer><button onclick="backup()">백업</button><button onclick="restoreFile.click()">복원</button><button onclick="eraseAll()">모두 지우기</button></footer><input type=file hidden id=restoreFile accept=".json" onchange="recover(this)"></details>')
 }
 function detail(i){
@@ -3819,7 +3819,7 @@ function Hope123(i){
  window.E123={from:()=>from,tale,groups:G,worn,end,bye}
 }
 
-const tail121=(s,i)=>s.replace(/<\/html>\s*$/,()=>'\x3cscript>('+Voice121+')('+i+');'+(i===2?'('+Room121+')();':'')+(i<5?'('+Also122+')('+i+');':'')+'('+Hope123+')('+i+')'+'\x3c/script></html>')
+const tail121=(s,i)=>(i===5?s.replace(/부엌로 /g,'부엌으로 '):s).replace(/<\/html>\s*$/,()=>'\x3cscript>('+Voice121+')('+i+');'+(i===2?'('+Room121+')();':'')+(i<5?'('+Also122+')('+i+');':'')+'('+Hope123+')('+i+')'+'\x3c/script></html>')
 const record121=record;record=function(snap,...a){try{const c=frame?.contentWindow,w=active===2&&c?.R121;if(w)snap.r121=w.flag();if(c?.E122)snap.r122=c.E122.flag();if(c?.E123)snap.r123=c.E123.from()}catch{}const out=record121(snap,...a);if(a[2]&&frame)queueMicrotask(()=>{try{if(frame?.contentWindow.E123?.end())shore('end',()=>{})}catch{}});return out}
 /* ===== 12.4 물가 — 방 하나만 마쳐도 위로가 거기서 완성되게 =====
    방을 처음 마치고 나서는 모든 길은 물가를 한 번 지난다. 기록·점수·백업과는 무관하고, 본 적이 있는지만 따로 적어 둔다. */
