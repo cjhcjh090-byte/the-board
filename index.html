@@ -1,4 +1,4 @@
-<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#060c0b"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><title>THE BOARD · 일곱 현인의 서재</title><meta name=version content="12.9"><meta name=description content="몸, 마음, 일, 관계, 즐거움, 재정, 성찰. 일곱 현인이 묻고, 나는 천천히 답해 봅니다. 무료이고 가입도 광고도 없어요.">
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#060c0b"><meta name=mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-capable content=yes><meta name=apple-mobile-web-app-status-bar-style content=black-translucent><title>THE BOARD · 일곱 현인의 서재</title><meta name=version content="12.10"><meta name=description content="몸, 마음, 일, 관계, 즐거움, 재정, 성찰. 일곱 현인이 묻고, 나는 천천히 답해 봅니다. 무료이고 가입도 광고도 없어요.">
 <link rel=canonical href="https://cjhcjh090-byte.github.io/the-board/"><link rel=manifest href=manifest.webmanifest><link rel=icon type=image/png href=icon-192.png><link rel=apple-touch-icon href=icon-180.png><meta name=apple-mobile-web-app-title content="THE BOARD">
 <meta property=og:type content=website><meta property=og:locale content=ko_KR><meta property=og:site_name content="THE BOARD"><meta property=og:title content="일곱 현인의 서재"><meta property=og:description content="몸, 마음, 일, 관계, 즐거움, 재정, 성찰. 일곱 현인이 묻고, 나는 천천히 답해 봅니다. 무료이고 가입도 광고도 없어요."><meta property=og:url content="https://cjhcjh090-byte.github.io/the-board/"><meta property=og:image content="https://cjhcjh090-byte.github.io/the-board/og.jpg"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta name=twitter:card content=summary_large_image>
 <script>{const d=document.documentElement;d.className='w127';const go=()=>d.classList.remove('w127');try{const f=window.font127=new FontFace('story','url(media/000-story.297db643.otf)');document.fonts.add(f);f.load().then(go,go)}catch{go()}setTimeout(go,3000)}</script>
@@ -366,6 +366,12 @@ body:has(#water19):before{background:#000}
 #keep128 button:focus-visible{outline:1px solid #e2bd78;outline-offset:-4px}#keep128 button:focus:not(:focus-visible){outline:none}
 #keep128 .x128{position:absolute;z-index:2;right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));min-width:52px;min-height:52px;font-size:18px;color:#fff3d6;text-shadow:0 0 8px #000,0 0 3px #000}
 @media(prefers-reduced-motion:reduce){#keep128[open]{animation:none}}
+/* 12.10 서재의 위쪽: 전체화면 · 소리 */
+.row130{position:absolute;left:0;right:0;top:calc(max(10px,env(safe-area-inset-top)) + 34px);display:flex;justify-content:center;align-items:center;gap:4px;z-index:4;pointer-events:none;color:#fff1d1}
+.row130 button{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;font:13px/1.4 story,serif;letter-spacing:.06em;color:inherit;background:none;border:0;min-height:42px;padding:0 10px;text-shadow:0 1px 5px #000,0 0 12px #000;white-space:nowrap}
+.row130 svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000)}
+main:has(.row130) .wave18{display:none}
+@media(max-height:600px){.row130{top:calc(max(10px,env(safe-area-inset-top)) + 27px)}.row130 button{min-height:36px}}
 /* 링크판: 글꼴이 오기 전에는 별만, 오래 걸릴 때만 가는 금색 선 */
 .w127 #wait{color:transparent}#wait:before{color:#dfbe83}
 #wait .bar127{display:block;width:96px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,#dfbe83 var(--p,0%),#dfbe8338 0);opacity:0;transition:opacity .7s}#wait.slow .bar127{opacity:1}
@@ -2172,7 +2178,8 @@ function dress(){ // 바깥 화면이 새로 그려질 때마다
  label()
  root.querySelectorAll('#orrery .star').forEach((b,i)=>b.addEventListener('pointerdown',()=>chime(i))) // 거울의 별도 같은 음으로
  if(root.querySelector('#rotunda')){ // 홀의 음악은 고른 별이 정한다
-  if(!p.seen){const t=document.createElement('small');t.className='tip18';t.textContent='소리 · 전체화면';t.setAttribute('aria-hidden','true');root.querySelector('.brand18')?.append(t)} // 한 번 열어 보기 전까지만
+  const d=document.createElement('div'),S='<svg viewBox="0 0 24 24" aria-hidden=true><path/></svg><span></span>';d.className='row130';d.innerHTML=(canFull||ios130?'<button data-k=f>'+S+'</button>':'')+'<button data-k=s>'+S+'</button>';root.querySelector('#rotunda').append(d)
+  d.querySelector('[data-k=s]').onclick=e=>open(e.currentTarget);const f=d.querySelector('[data-k=f]');if(f)f.onclick=()=>canFull?full():open(f);mark130()
   return}
  if(root.querySelector('#water19'))return set(null,0,0,1.8)
  if(root.querySelector('#chair17'))set(THEME,.062,3600,2.2);else set(THEME,.10,9000,passage?3.4:1.8)}
@@ -2225,6 +2232,13 @@ function fx(id,v){
 
 /* 설정판 */
 const FULL=document.documentElement,isFull=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),canFull=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled)
+const ios130=/iP(hone|od)/.test(navigator.userAgent)&&!navigator.standalone&&/^http/.test(location.protocol)
+const CORNER130=['M4.5 9.2V4.5h4.7M14.8 4.5h4.7v4.7M19.5 14.8v4.7h-4.7M9.2 19.5H4.5v-4.7','M9.2 4.5v4.7H4.5M19.5 9.2h-4.7V4.5M14.8 19.5v-4.7h4.7M4.5 14.8h4.7v4.7']
+function mark130(){ // 전체 화면과 소리가 지금 어떤지: 서재 위쪽과 방의 단추에 같이 보인다
+ const n=isFull()?1:0,put=(k,d,t,l)=>document.querySelectorAll('.row130 [data-k='+k+']').forEach(b=>{b.querySelector('path').setAttribute('d',d);b.lastChild.textContent=t;b.setAttribute('aria-label',l)})
+ put('f',CORNER130[n],n?'전체화면 끄기':'전체화면',n?'전체화면 끄기':'전체화면 켜기')
+ put('s','M3.5 9.5h3.8l4.7-4v13l-4.7-4H3.5z'+(p.on?'M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11':'M16 9.5l5 5m0-5l-5 5'),'소리',p.on?'소리 켬, 소리와 화면 설정':'소리 끔, 소리와 화면 설정')
+ try{frame?.contentWindow?.F130?.()}catch{}}
 async function full(){
  try{if(isFull())return await (document.exitFullscreen||document.webkitExitFullscreen).call(document)
  await (FULL.requestFullscreen||FULL.webkitRequestFullscreen).call(FULL,{navigationUI:'hide'})
@@ -2248,11 +2262,11 @@ function show(){if(!dlg)return
 function open(by){if(!dlg)make();if(!p.seen){p.seen=true;save();document.querySelector('.tip18')?.remove()}opener=by||null;show();if(!dlg.open)dlg.showModal()}
 function power(v){p.on=v;save();links?.on(v);apply();if(v)unlock();refresh();show();label();mark()}
 function apply(){if(bus){const t=ac.currentTime;for(const k of 'mf')bus[k].gain.setTargetAtTime(level(k),t,.04)}cur?.apply();links?.apply()}
-function label(){document.querySelectorAll('.lab18').forEach(b=>{b.textContent=p.on?'소리 켬':'소리 끔';b.setAttribute('aria-haspopup','dialog')})}
+function label(){document.querySelectorAll('.lab18').forEach(b=>{b.textContent=p.on?'소리 켬':'소리 끔';b.setAttribute('aria-haspopup','dialog')});mark130()}
 function mark(){document.documentElement.dataset.snd=p.on&&ready&&(!ac||ac.state==='running')?'on':'off'}
-for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,show)
+for(const e of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(e,()=>{show();mark130()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(cur){cur.end(.12);cur=null}setTimeout(()=>{if(document.hidden)ac?.suspend().catch(()=>{})},260)}else if(ready){ac?.resume().then(mark,()=>{});refresh()}})
-return {on:()=>p.on,gain,open,dress,peek,room,left,hush,line,prime,surge,attach,hook,chime,fx}
+return {on:()=>p.on,gain,open,dress,peek,room,left,hush,line,prime,surge,attach,hook,chime,fx,full,isFull,canFull}
 })();window.Sound18=Sound18
 
 const Chair17=(()=>{
@@ -3789,6 +3803,14 @@ function Hope123(i){
   edit(339,()=>!Number.isInteger(get(4,12))&&'재미있는 걸 찾느라, 같이 웃을 사람을 이틀이나 기다리게 했지 뭔가. 자, 마음에 드는 말이 있으면 하나 가져가게.')}
  if(i===4)PIC[-1]='tea' // 방에 들어설 때 다시 찾은 날의 창가 사진이 잠깐 비치지 않게, 찻잔을 보던 눈길 그대로 이어 간다
  // 앞방에서 같이 오기로 한 적이 없는 사람에게는 ‘아들러의 방에서 이어가기’ 같은 단추를 보이지 않는다 (누르면 만난 적 없는 사람이 말을 건다)
+ /* 12.10 전체 화면 단추: 소리 단추 바로 왼쪽. 여는 장면과 방에서 같은 자리에 있다 */
+ const S130=parent.Sound18
+ if(S130.canFull){
+  const st=document.createElement('style');st.textContent='header .full130{margin-left:auto;width:46px;min-width:46px;height:46px;min-height:46px;padding:0!important;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;color:inherit;cursor:pointer;position:relative;z-index:1}header .full130 svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}@media(max-width:349px){header .full130{width:38px;min-width:38px}}';document.head.append(st)
+  const B=['#sound','#volume'].map(q=>document.querySelector(q)).filter(Boolean).map(v=>{const b=document.createElement('button');b.type='button';b.className='full130';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden=true><path/></svg>';b.onclick=()=>S130.full();v.before(b);return b})
+  window.F130=()=>{const on=S130.isFull();for(const b of B){b.setAttribute('aria-label',on?'전체화면 끄기':'전체화면 켜기');b.firstChild.firstChild.setAttribute('d',on?'M9.2 4.5v4.7H4.5M19.5 9.2h-4.7V4.5M14.8 19.5v-4.7h4.7M4.5 14.8h4.7v4.7':'M4.5 9.2V4.5h4.7M14.8 4.5h4.7v4.7M19.5 14.8v4.7h-4.7M9.2 19.5H4.5v-4.7')}}
+  F130()}
+
  if(i>3&&!parent.came129?.(i)){const s=document.createElement('style');s.textContent='#room #bridgeV{display:none!important}';document.head.append(s)}
  if(i===4){const t=rows[308.2]?.text;if(t)Object.defineProperty(rows[308.2],'text',{configurable:true,get:()=>told(0)?'나라고 매일 신나서 그린 건 아닐세. 붓도 보기 싫은 날이 있었어.':t})}
  if(i===5){
