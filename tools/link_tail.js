@@ -1,8 +1,8 @@
 
 /* 링크판: 언제 무엇을 미리 받을지 */
-{const SHORE=__SHORE__.map(net127.url),ROUND=__ROUND__.map(net127.url),launch0=launch,ready0=readyU,peek0=Sound18.peek,N=net127
+{const SHORE=__SHORE__.map(net127.url),ROUND=__ROUND__.map(net127.url),launch0=launch,ready0=readyU,peek0=Sound18.peek,N=net127,HALL=[atriumURI,...portraits.map(n=>media[n]),...SHORE,media[17]]
  launch=function(i,mode='resume'){launch0(i,mode);if(frame&&active===i)N.wait(mode)}
- readyU=function(){ready0();N.done();if(modeU==='intro')setTimeout(()=>N.warm([atriumURI,...portraits.map(n=>media[n]),...SHORE,media[17]]),600)}
+ readyU=function(){ready0();N.done();setTimeout(()=>N.warm(HALL),modeU==='intro'?600:15000)} // 건네받은 주소로 방에 바로 들어온 사람은 서재를 본 적이 없다. 방이 다 열린 뒤에 받아 둔다
  let t=0;Sound18.peek=function(i,moved){peek0(i,moved);clearTimeout(t);t=setTimeout(()=>{if(!frame&&document.querySelector('#rotunda'))N.warm([...SHORE,media[17],...N.of(i)])},moved?1600:900)} // 별 하나에 머무르면 그 방을
  window.near127=i=>N.warm(i<6?N.of(i+1):ROUND) // 방의 끝이 가까워지면 다음 방을
  const mirror0=mirror;mirror=function(){const v=mirror0();N.warm(ROUND);return v}

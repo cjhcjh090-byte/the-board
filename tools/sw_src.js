@@ -1,5 +1,5 @@
 /* THE BOARD — 한 번 받은 그림과 글꼴은 이 기기에 담아 두고 다시 받지 않는다 */
-const V='__VER__',PAGE='tb-page-'+V,MEDIA='tb-media',FILES=new Set(__FILES__)
+const V='__VER__',PAGE='tb-page-'+V,MEDIA='tb-media',FILES=new Set(__FILES__),ROOT=new URL('./',location.href).pathname
 const name=u=>new URL(u,location.href).pathname.split('/media/')[1]
 self.addEventListener('install',e=>e.waitUntil(caches.open(PAGE).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png'].map(u=>new Request(u,{cache:'no-cache'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -12,8 +12,8 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url)
  if(u.pathname.includes('/media/')){const key=u.origin+u.pathname
   e.respondWith((async()=>{const hit=await caches.match(key,{cacheName:MEDIA,ignoreVary:true});if(hit)return hit
    const res=await fetch(r);if(res.status===200&&FILES.has(name(key)))e.waitUntil(put(key,res.clone()));return res})());return}
- // 화면은 늘 새 것인지 물어보고 연다(그대로면 다시 받지 않는다). 4초 안에 답이 없거나 끊겼으면 담아 둔 것으로 연다
- if(r.mode==='navigate')e.respondWith((async()=>{const old=()=>caches.match('./',{cacheName:PAGE})
+ // 화면은 늘 새 것인지 물어보고 연다(그대로면 다시 받지 않는다). 4초 안에 답이 없거나 끊겼으면 담아 둔 것으로 연다. 건넨 주소(s/1/ 같은 곳)는 다른 화면이라 건드리지 않는다
+ if(r.mode==='navigate'&&(u.pathname===ROOT||u.pathname===ROOT+'index.html'))e.respondWith((async()=>{const old=()=>caches.match('./',{cacheName:PAGE})
   const net=fetch(r.url,{cache:'no-cache'}).then(res=>{if(res.ok){const c=res.clone();e.waitUntil(caches.open(PAGE).then(k=>k.put('./',c)).catch(()=>{}))}return res})
   const slow=new Promise(ok=>setTimeout(async()=>{const m=await old();if(m)ok(m)},4000))
   try{return await Promise.race([net,slow])}catch{return await old()||Response.error()}})())})
