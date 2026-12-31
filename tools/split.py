@@ -57,11 +57,11 @@ rep("const font=new FontFace('story','url('+media[0]+')');document.fonts.add(fon
 TITLE='THE BOARD · 일곱 현인의 서재'
 DESC='몸, 마음, 일, 관계, 즐거움, 재정, 성찰. 일곱 현인이 묻고, 나는 천천히 답해 봅니다. 무료이고 가입도 광고도 없어요.'
 font=paths[0]
-head=f'''<title>{TITLE}</title><meta name=version content="12.8"><meta name=description content="{DESC}">
+head=f'''<title>{TITLE}</title><meta name=version content="12.9"><meta name=description content="{DESC}">
 <link rel=canonical href="{HOME}"><link rel=manifest href=manifest.webmanifest><link rel=icon type=image/png href=icon-192.png><link rel=apple-touch-icon href=icon-180.png><meta name=apple-mobile-web-app-title content="THE BOARD">
 <meta property=og:type content=website><meta property=og:locale content=ko_KR><meta property=og:site_name content="THE BOARD"><meta property=og:title content="일곱 현인의 서재"><meta property=og:description content="{DESC}"><meta property=og:url content="{HOME}"><meta property=og:image content="{HOME}og.jpg"><meta property=og:image:width content=1200><meta property=og:image:height content=630><meta name=twitter:card content=summary_large_image>
 <script>{{const d=document.documentElement;d.className='w127';const go=()=>d.classList.remove('w127');try{{const f=window.font127=new FontFace('story','url({font})');document.fonts.add(f);f.load().then(go,go)}}catch{{go()}}setTimeout(go,3000)}}</script>'''
-rep('<title>THE BOARD 12.8 · 일곱 현인의 서재</title>',head)
+rep('<title>THE BOARD 12.9 · 일곱 현인의 서재</title>',head)
 CSS='''/* 링크판: 글꼴이 오기 전에는 별만, 오래 걸릴 때만 가는 금색 선 */
 .w127 #wait{color:transparent}#wait:before{color:#dfbe83}
 #wait .bar127{display:block;width:96px;height:1px;margin:16px auto 0;background:linear-gradient(90deg,#dfbe83 var(--p,0%),#dfbe8338 0);opacity:0;transition:opacity .7s}#wait.slow .bar127{opacity:1}
@@ -74,7 +74,7 @@ open(S+'/index.html','w',encoding='utf8').write(t)
 
 # 5. 곁들이는 파일
 ver=hashlib.sha256((t+open(T+'sw_src.js',encoding='utf8').read()).encode()).hexdigest()[:8]
-sw=open(T+'sw_src.js',encoding='utf8').read().replace('__VER__','12.8-'+ver).replace('__FILES__',json.dumps([f[6:] for f in files],ensure_ascii=False))
+sw=open(T+'sw_src.js',encoding='utf8').read().replace('__VER__','12.9-'+ver).replace('__FILES__',json.dumps([f[6:] for f in files],ensure_ascii=False))
 open(S+'/sw.js','w',encoding='utf8').write(sw)
 json.dump({"name":TITLE,"short_name":"THE BOARD","description":DESC,"start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#060c0b","theme_color":"#060c0b","lang":"ko","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(S+'/manifest.webmanifest','w',encoding='utf8'),ensure_ascii=False)
 raw=os.path.getsize(S+'/index.html');gz=len(gzip.compress(t.encode(),6))
