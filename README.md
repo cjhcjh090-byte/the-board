@@ -14,7 +14,9 @@ https://cjhcjh090-byte.github.io/the-board/
 | `media/` | 사진, 음악, 목소리, 글꼴. 이름 끝 여덟 글자는 내용에서 만든 표시라서 내용이 바뀌면 이름도 바뀝니다. |
 | `sw.js` | 한 번 받은 그림을 기기에 담아 두어 다음에 빨리 열리게 합니다. |
 | `og.jpg` | 주소를 메신저로 보낼 때 뜨는 그림 |
-| `tools/` | 파일 하나로 된 `THE_BOARD.html`을 위 파일들로 나누는 도구 |
+| `s/1/` ~ `s/7/` | 방 끝에서 들은 한 문장을 건넸을 때 받는 사람이 보는 화면. 누르면 그 문장이 나온 방(`#1` ~ `#7`)으로 들어갑니다. |
+| `404.html` | 주소 뒤에 다른 글자가 붙어 왔을 때 첫 화면으로 보냅니다. |
+| `tools/` | 파일 하나로 된 `THE_BOARD.html`을 위 파일들로 나누는 도구(`split.py`)와 `s/`의 화면을 만드는 도구(`share.py`) |
 | `qa/` | 판마다 확인한 내용 |
 | `assets/` | 예전 판 9.32의 그림. 옛 화면을 열어 둔 사람을 위해 남겨 두었고, 다음 판에서 지워도 됩니다. |
 
@@ -22,6 +24,7 @@ https://cjhcjh090-byte.github.io/the-board/
 
 ```
 python3 tools/split.py THE_BOARD.html .
+python3 tools/share.py .   # 건네는 문장이나 글이 바뀌었을 때만
 ```
 
 ## 예전 판
